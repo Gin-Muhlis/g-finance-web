@@ -5,11 +5,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import {
   ArrowLeftRight,
+  ChevronDown,
   LayoutDashboard,
   LogOut,
   Menu,
   PieChart,
   PiggyBank,
+  Settings,
   Tags,
   User,
   Wallet,
@@ -21,6 +23,7 @@ const router = useRouter()
 const auth = useAuthStore()
 
 const sidebarOpen = ref(false)
+const profileMenuOpen = ref(false)
 
 const pageTitle = computed(() => route.meta.title || 'Dashboard')
 
@@ -46,7 +49,17 @@ function closeSidebar() {
   sidebarOpen.value = false
 }
 
+function goFromProfileMenu(name) {
+  profileMenuOpen.value = false
+  return router.push({ name })
+}
+
+function closeProfileOnBlur(event) {
+  if (!event.currentTarget.contains(event.relatedTarget)) profileMenuOpen.value = false
+}
+
 async function handleLogout() {
+  profileMenuOpen.value = false
   closeSidebar()
   await auth.logout()
   await router.push({ name: 'login' })
@@ -204,8 +217,9 @@ async function handleLogout() {
 
 
           <div
-            ref="profileMenuRef"
             class="relative"
+            @focusout="closeProfileOnBlur"
+            @keydown.esc="profileMenuOpen = false"
           >
             <button
               type="button"
@@ -213,7 +227,7 @@ async function handleLogout() {
               :aria-expanded="profileMenuOpen"
               aria-haspopup="menu"
               aria-label="Profil pengguna"
-              @click="toggleProfileMenu"
+              @click="profileMenuOpen = !profileMenuOpen"
             >
               <span
                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ds-orange-100 to-ds-orange-300 text-[10px] font-bold text-white shadow-[0_0_0_2px_rgba(255,255,255,0.08)]"
@@ -259,7 +273,7 @@ async function handleLogout() {
                     type="button"
                     role="menuitem"
                     class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-text-secondary transition-colors hover:bg-white/[0.05] hover:text-text-primary"
-                    @click="goProfile"
+                    @click="goFromProfileMenu('app-profile')"
                   >
                     <User
                       :size="15"
@@ -271,7 +285,7 @@ async function handleLogout() {
                     type="button"
                     role="menuitem"
                     class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[13px] text-text-secondary transition-colors hover:bg-white/[0.05] hover:text-text-primary"
-                    @click="closeProfileMenu"
+                    @click="goFromProfileMenu('app-ai-settings')"
                   >
                     <Settings
                       :size="15"
