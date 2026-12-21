@@ -56,6 +56,12 @@ const router = createRouter({
           meta: { title: 'Kelola transaksi' },
         },
         {
+          path: 'mcp-drafts/:id',
+          name: 'app-mcp-draft',
+          component: () => import('@/views/app/McpDraftView.vue'),
+          meta: { title: 'Tinjau transaksi dari AI' },
+        },
+        {
           path: 'budget',
           name: 'app-budget',
           component: () => import('@/views/app/BudgetView.vue'),
