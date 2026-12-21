@@ -74,6 +74,12 @@ const router = createRouter({
           meta: { title: 'Kelola alokasi' },
         },
         {
+          path: 'settings/ai',
+          name: 'app-ai-settings',
+          component: () => import('@/views/app/AiSettingsView.vue'),
+          meta: { title: 'Integrasi AI' },
+        },
+        {
           path: 'profile',
           name: 'app-profile',
           component: () => import('@/views/app/ProfileView.vue'),
